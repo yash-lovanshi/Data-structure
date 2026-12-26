@@ -1,0 +1,68 @@
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+    cout << "Enter number of vertices: ";
+    cin >> n;
+
+    int graph[100][100];
+    int visited[100] = {0};
+
+    cout << "Enter adjacency matrix:\n";
+
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < n; j++)
+        {
+            cin >> graph[i][j];
+        }
+    }
+
+    int mstweight = 0, count = 0;
+
+    visited[0] = 1;
+
+    cout << "Edges selected for MST:\n";
+
+    while(count < n - 1)
+    {
+        int minWeight = 999999;
+        int a = -1, b = -1;
+
+        for(int i = 0; i < n; i++)
+        {
+            for(int j = 0; j < n; j++)
+            {
+                if(visited[i] == 1 &&
+                   visited[j] == 0 &&
+                   graph[i][j] != 0 &&
+                   graph[i][j] < minWeight)
+                {
+                    minWeight = graph[i][j];
+                    a = i;
+                    b = j;
+                }
+            }
+        }
+
+        if(a == -1)
+        {
+            cout << "Graph is disconnected\n";
+            return 0;
+        }
+
+        cout << a << "--" << b
+             << " weight " << minWeight << "\n";
+
+        mstweight = mstweight + minWeight;
+        visited[b] = 1;
+        count++;
+    }
+
+    cout << "Total MST Weight = " << mstweight << "\n";
+
+    return 0;
+}
